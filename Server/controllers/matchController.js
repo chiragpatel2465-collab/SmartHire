@@ -1,4 +1,4 @@
-import { Resume } from "../models/Resume.js";                   
+import { Resume } from "../models/resume.js";                   
 import { Job } from "../models/job.js";                          
 import { matchResumesToJob } from "../services/matchService.js";
 
