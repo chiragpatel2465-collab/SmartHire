@@ -6,6 +6,7 @@ import JobDetails from "../components/JobDetails.jsx";
 import ResumeUpload from "../components/ResumeUpload.jsx";
 import RecruiterDashboard from "../pages/RecruiterDashboard.jsx";
 import JobForm from "../components/JobForm.jsx";
+
 const AppRouter = createBrowserRouter([
   {
     path: "/",

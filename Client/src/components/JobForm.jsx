@@ -271,7 +271,7 @@ export const JobForm = ({ mode = 'create' }) => {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5 uppercase tracking-wider flex justify-between">
+            <label className="text-xs font-medium text-slate-300 mb-1.5 uppercase tracking-wider flex justify-between">
               <span>Job Description *</span>
             </label>
             <div className="relative">
@@ -289,7 +289,7 @@ export const JobForm = ({ mode = 'create' }) => {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5 uppercase tracking-wider flex justify-between">
+            <label className="text-xs font-medium text-slate-300 mb-1.5 uppercase tracking-wider flex justify-between">
               <span>Requirements / Skills</span>
               <span className="text-slate-500 normal-case tracking-normal">Comma separated</span>
             </label>

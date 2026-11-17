@@ -6,61 +6,62 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [token , setToken] = useState(localStorage.getItem("token"));
-
- 
+  const [token, setToken] = useState(() => localStorage.getItem("token"));
 
   const register = async (data) => {
     try {
-    const response = await api.post("/auth/register", data);
-    setToken(response.data.token);
-    localStorage.setItem("token", response.data.token);
-    setUser(response.data.user);
-    return { success: true, user: response.data.user };
-} catch (error) {
-    return { success: false, error };
-}
+      const response = await api.post("/auth/register", data);
+      localStorage.setItem("token", response.data.token);
+      setToken(response.data.token);
+      setUser(response.data.user);
+      return { success: true, user: response.data.user };
+    } catch (error) {
+      return { success: false, error };
+    }
   };
 
   const login = async (data) => {
-    try{
-      const response = await api.post("/auth/login", data)
-      setToken(response.data.token);
+    try {
+      const response = await api.post("/auth/login", data);
       localStorage.setItem("token", response.data.token);
-      setUser(response.data.user)
+      setToken(response.data.token);
+      setUser(response.data.user);
       return { success: true, user: response.data.user };
-    }catch(error){
-      return { success: false, error }
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.message || "Something went wrong",
+      };
     }
-};
+  };
 
   const logout = () => {
     localStorage.removeItem("token");
-    setUser(null);
     setToken(null);
+    setUser(null);
   };
 
   const fetchCurrentUser = async () => {
-    const token = localStorage.getItem("token");
-    if (!token) {
+    const savedToken = localStorage.getItem("token");
+    if (!savedToken) {
       return;
     }
-    try{
-      const response = await api.get("/auth/me")
-      setUser(response.data.user)
-    }catch(error){
+    try {
+      const response = await api.get("/auth/me");
+      setUser(response.data.user);
+    } catch (error) {
       localStorage.removeItem("token");
+      setToken(null);
       setUser(null);
-      setToken(null)
     }
   };
 
-   useEffect(() => {
-    fetchCurrentUser().then(() => setLoading(false));
+  useEffect(() => {
+    fetchCurrentUser().finally(() => setLoading(false));
   }, []);
   return (
     <AuthContext.Provider
-      value={{ user, register, login, logout, fetchCurrentUser , loading , token }}
+      value={{ user, register, login, logout, fetchCurrentUser, loading, token }}
     >
       {children}
     </AuthContext.Provider>

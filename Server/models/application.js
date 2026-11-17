@@ -18,6 +18,10 @@ const applicationSchema = mongoose.Schema({
     },
     matchScore : {
         type : Number
+    },
+    matchExplanation : {
+        type    : Object,
+        default : null  
     }
 },
 {

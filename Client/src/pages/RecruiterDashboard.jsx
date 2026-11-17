@@ -13,7 +13,6 @@ import {
   CheckCircle,
   Clock,
   XCircle,
-  FileText,
   Star,
   RefreshCw,
   MailOpen,
@@ -45,7 +44,6 @@ export default function RecruiterDashboard() {
 
   const [expandedJobId, setExpandedJobId] = useState(null);
   const [applicantsMap, setApplicantsMap] = useState({});
-  const [loadingApplicants, setLoadingApplicants] = useState({});
   const [updatingStatusId, setUpdatingStatusId] = useState(null);
 
   useEffect(() => {
@@ -60,13 +58,6 @@ export default function RecruiterDashboard() {
       const jobList = Array.isArray(res.data) ? res.data : res.data.jobs || [];
       setJobs(jobList);
 
-      // FIX (Issue 1): fetch applicants for every job right away, not only
-      // when a recruiter expands it. Without this, "Loaded Applicants" and
-      // "Actions Needed" at the top only counted whatever happened to already
-      // be expanded — usually zero on a fresh page load. Now every job's
-      // applicants are loaded once here, so the stats are accurate immediately,
-      // and expanding a job just displays data that's already been fetched
-      // (no extra network call, since applicantsMap is already filled).
       const results = await Promise.all(
         jobList.map((job) =>
           api

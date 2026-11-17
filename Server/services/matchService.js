@@ -7,7 +7,9 @@ export const matchResumesToJob = async (job , resumes)=>{
     const validResumes = resumes.filter(r => r.embedding && r.embedding.length > 0);
     const scored = validResumes.map(resume => ({
     resume,
-    score: cosineSimilarity(jobEmbedding, resume.embedding)
+    score: cosineSimilarity(jobEmbedding, resume.embedding),
+    matchExplanation : "No Explaination Available",
+    
 }));
     return scored.sort((a, b) => b.score - a.score); 
 }
