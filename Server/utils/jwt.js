@@ -1,8 +1,13 @@
 import jwt from "jsonwebtoken";
-import dotenv from  "dotenv";
-dotenv.config();
+import "dotenv/config"
 
 const generateToken = (userId, role) => {
+    if(!process.env.JWT_SECRET){
+        throw new Error("JWT SECRET is missing from environment variables")
+    }
+    if (!userId || !role) {
+    throw new Error("User ID and role are required");
+}
     return jwt.sign(
         { id: userId, role: role },
         process.env.JWT_SECRET,
@@ -11,6 +16,9 @@ const generateToken = (userId, role) => {
 };
 
 const verifyToken = (token) => {
+    if(!token){
+        throw new Error("token is missing")
+    }
     return jwt.verify(token, process.env.JWT_SECRET);
 };
 

@@ -63,7 +63,7 @@ export const AuthForm = ({ mode = 'login' }) => {
 
         if (res?.success) {
           // Redirect based on user role returned from API/context
-          const userRole = res?.user?.role || res?.role;
+          const userRole = res?.user?.role;
           if (userRole === 'recruiter') {
             navigate('/recruiter/dashboard');
           } else if (userRole === 'candidate') {
@@ -72,7 +72,8 @@ export const AuthForm = ({ mode = 'login' }) => {
             navigate('/dashboard');
           }
         } else {
-          setError(res?.error?.response?.data?.message || res?.error?.message || 'Invalid credentials. Please check and try again.');
+          console.log(res)
+          setError(res.user);
         }
       } else {
         // --- REGISTER FLOW ---

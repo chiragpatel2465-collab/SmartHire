@@ -30,7 +30,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       return {
         success: false,
-        error: error.response?.data?.message || "Something went wrong",
+        error: error
       };
     }
   };

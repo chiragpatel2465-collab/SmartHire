@@ -6,6 +6,7 @@ import JobDetails from "../components/JobDetails.jsx";
 import ResumeUpload from "../components/ResumeUpload.jsx";
 import RecruiterDashboard from "../pages/RecruiterDashboard.jsx";
 import JobForm from "../components/JobForm.jsx";
+import NavItem from "../components/Sidebar.jsx"
 
 const AppRouter = createBrowserRouter([
   {
@@ -22,7 +23,7 @@ const AppRouter = createBrowserRouter([
   },
   {
     path : "/recruiter/dashboard",
-    element : <ProtectedRoute allowedRoles={["recruiter"]}><RecruiterDashboard/></ProtectedRoute>
+    element : <ProtectedRoute allowedRoles={["recruiter"]}><NavItem></NavItem><RecruiterDashboard/></ProtectedRoute>
   },
   {
     path : "/candidate/dashboard",

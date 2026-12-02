@@ -1,5 +1,4 @@
-import dotenv from "dotenv";
-dotenv.config();
+import "dotenv/config"
 
 import express from "express";
 import cors from "cors";
@@ -15,21 +14,20 @@ import matchRoute from "./routes/matchRoute.js";
 import applicationRoute from "./routes/applicationRoute.js";
 
 const app = express();
-connectDB();
 
 // Security middleware — first
-app.use(helmet());
-app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
 
 const corsOptions = {
-    origin :  "http://localhost:5000",
+    origin :  "http://localhost:5173",
     methods : [ 'GET','POST','PUT','DELETE'],
     allowedHeaders : [ 'Content-Type', "Authorization"]
 }
 
 // General middleware
-app.use(express.json());
+app.use(helmet());
 app.use(cors(corsOptions));
+app.use(express.json({limit : "1mb"}));
+app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
 
 
 // Routes
@@ -45,5 +43,17 @@ app.use("/api/applications", applicationRoute);
 // Error handler — must be last
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const startServer = async ()=>{
+
+try{ await connectDB();
+     const PORT = process.env.PORT || 3000;
+     app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+catch(err){
+    console.log("Database connection failed", err);
+    process.exit(1);
+    
+}
+}
+
+startServer();
