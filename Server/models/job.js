@@ -16,7 +16,7 @@ const jobSchema = new mongoose.Schema({
         required: [true, "Description is required"]
     },
     requirements: {
-        type: [String],
+        type: [{type : String, trim : true}],
         default: []
     },
     location: {
@@ -24,8 +24,8 @@ const jobSchema = new mongoose.Schema({
         default: "Remote"
     },
     salaryRange: {
-        min: { type: Number },
-        max: { type: Number }
+        min: { type: Number, min:0 },
+        max: { type: Number, min:0}
     },
     postedBy: {
         type: mongoose.Schema.Types.ObjectId,

@@ -11,7 +11,7 @@ export const errorHandler = (err , req , res , next)=>{
    //Mongoose validation error
    if(err.name === "ValidationError"){
       const messages = Object.values(err.errors).map(err=>err.message)
-    return res.status(400).json({message : messages.join(",")})
+    return res.status(400).json({message : messages})
    }
 
    //jwt errors
@@ -25,6 +25,7 @@ export const errorHandler = (err , req , res , next)=>{
    //Everything else
    console.error(err);
     res.status(err.statusCode || 500).json({
+      //send only a generic message in production for unexpected errors
         message: err.message || "Internal server error"
     });
    

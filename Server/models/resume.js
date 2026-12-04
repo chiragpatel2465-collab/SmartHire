@@ -8,7 +8,8 @@ const resumeSchema = new mongoose.Schema({
     },
     originalName: {
         type: String,
-        required: [true, "Original file name required"]
+        required: [true, "Original file name required"],
+        trim : true
     },
     extractedText: {
         type: String,
@@ -16,10 +17,12 @@ const resumeSchema = new mongoose.Schema({
     },
     fileSize: {
         type: Number,
-        required: [true, "File size in bytes required"]
+        required: [true, "File size in bytes required"],
+        min : [1, "File size must be greater than zero"]
     },
     embedding: {
-        type: [Number],
+        type: [{type : Number, validate : Number.isFinite, message : "Embedding must be finite numbers"}],
+        
         default: []
     }
 }, {

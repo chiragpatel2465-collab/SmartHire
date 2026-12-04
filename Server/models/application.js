@@ -17,7 +17,9 @@ const applicationSchema = mongoose.Schema({
         default : "applied"
     },
     matchScore : {
-        type : Number
+        type : Number,
+        min : 0,
+        max : 100
     },
     matchExplanation : {
         type    : Object,

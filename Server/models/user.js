@@ -13,12 +13,13 @@ const userSchema = new mongoose.Schema(
             required: [true, "Email is required"],
             unique: true,
             lowercase: true,
-            trim: true
+            trim: true,
         },
         password: {
             type: String,
             required: [true, "Password is required"],
-            minlength: 8           
+            minlength: 8,
+            maxlength: 128         
         },
         role: {
             type: String,
