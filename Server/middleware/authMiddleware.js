@@ -1,6 +1,9 @@
 import { verifyToken } from "../utils/jwt.js";
+import { User } from "../models/user.js";
 
 export const protect = async (req, res, next) => {
+    
+    try{
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -12,9 +15,21 @@ export const protect = async (req, res, next) => {
        return res.status(401).json({ message: "Unauthorized - no token provided" });     
      }
 
-         try {
-        req.user = verifyToken(token);
-        
+     const decoded = verifyToken(token);  
+     const user = await User.findById(decoded.id).select(
+      "_id name email role accountStatus suspensionReason"
+    ); 
+    if (!user) {
+      return res.status(401).json({ message: "User account not found" });
+    }
+    if (user.accountStatus === "Suspended") {
+      return res.status(403).json({
+        message: "Your account has been suspended.",
+        accountStatus: user.accountStatus,
+        suspensionReason: user.suspensionReason || "",
+      });
+    }
+    req.user = user;
         next();
     } catch (err) {
         return res.status(401).json({ message: "Unauthorized - invalid or expired token" });

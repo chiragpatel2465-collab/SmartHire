@@ -14,34 +14,64 @@ const register = async (req, res) => {
   if (existingUser) {
     return res.status(409).json({ message: "Email already in use" });
   }
-  const user = await User.create({ name, email, password, role });
+  if (password.length < 8 || password.length > 128) {
+    return res
+      .status(400)
+      .json({
+        message:
+          "Your password must contain a minimum of 8 and a maximum of 128 characters",
+      });
+  }
+  const normalizedEmail = email.toLowerCase().trim();
+  const user = await User.create({ name, email : normalizedEmail, password, role , accountStatus : "Active"});
 
-  const token = generateToken(user._id, user.role);
+  const token = generateToken(user._id, user.role , user.accountStatus);
   res.status(201).json({ token, user });
 };
 
 //login user controller
-const login = async (req,res)=>{
-  const { email , password } = req.body;
+const login = async (req, res) => {
+  const { email, password } = req.body;
   if (!email || !password) {
-    return res.status(400).json({ message: "Please provide email and password" });
-}
+    return res
+      .status(400)
+      .json({ message: "Please provide email and password" });
+  }
 
-const user = await User.findOne({ email }).select("+password");
-if (!user) {
+  const normalizedEmail = email.toLowerCase().trim();
+  const user = await User.findOne({ email : normalizedEmail });
+  
+  if (!user) {
     return res.status(401).json({ message: "Invalid credentials" });
-}
-const isMatch = await bcrypt.compare(password, user.password);
-if (!isMatch) {
+  }
+  if (password.length < 8 || password.length > 128) {
+
+    return res
+      .status(400)
+      .json({
+        message:
+          "Your password must contain a minimum of 8 and a maximum of 128 characters",
+      });
+  }
+  const isMatch = await bcrypt.compare(password, user.password);
+  if (!isMatch) {
     return res.status(401).json({ message: "Invalid credentials" });
-}
-const token = generateToken(user._id, user.role);
-res.status(200).json({ token, user });
-}
+  }
+  
+    if (user.accountStatus === "Suspended") {
+      return res.status(403).json({
+        message: "Your account is currently suspended.",
+        accountStatus: user.accountStatus,
+        suspensionReason: user.suspensionReason || "",
+      });
+    }
+  const token = generateToken(user._id, user.role , user.accountStatus);
+  res.status(200).json({ token, user });
+};
 
 //getme user controller
 const getMe = (req, res) => {
-    res.status(200).json({ user: req.user });
+  res.status(200).json({ user: req.user });
 };
 
-export {register , login , getMe};
+export { register, login, getMe };
